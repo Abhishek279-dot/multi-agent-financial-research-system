@@ -9,6 +9,8 @@ import {
   Clock3
 } from "lucide-react";
 
+
+import Documents from "./pages/Documents";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
 
@@ -114,8 +116,9 @@ function App() {
                 </button>
               </div>
 
-
               {/* Dashboard Statistics */}
+
+              
               <div className="stats-grid">
 
                 {stats.map((item) => {
@@ -164,7 +167,7 @@ function App() {
 
                   {recentResearch.map((research) => (
 
-                    <div
+                    <div 
                       className="activity-item"
                       key={research.company}
                     >
@@ -197,6 +200,10 @@ function App() {
               </div>
 
             </>
+
+          ) : activePage === "Documents" ? (
+
+            <Documents />
 
           ) : (
 
