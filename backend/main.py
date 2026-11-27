@@ -1,4 +1,6 @@
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 import fitz
 
 app = FastAPI(
@@ -7,22 +9,33 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Allow React frontend to communicate with FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @app.get("/")
 def home():
     return {
         "message": "Financial Research System API is running!"
     }
 
+
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy"
     }
-    
-    
-    
-    
-    
+
+
 @app.post("/upload-pdf")
 async def upload_pdf(file: UploadFile = File(...)):
 
@@ -56,11 +69,13 @@ async def upload_pdf(file: UploadFile = File(...)):
         for page in pdf:
             extracted_text += page.get_text()
 
+        total_pages = len(pdf)
         pdf.close()
 
         return {
             "filename": file.filename,
             "message": "PDF uploaded successfully",
+            "total_pages": total_pages,
             "total_characters": len(extracted_text),
             "extracted_text": extracted_text
         }
