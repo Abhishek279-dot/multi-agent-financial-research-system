@@ -2,12 +2,20 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import fitz
+from pathlib import Path
+from uuid import uuid4
 
 app = FastAPI(
     title="Multi-Agent Financial Research System",
     description="AI-powered financial research platform",
     version="1.0.0"
 )
+
+# Upload directory
+UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
+
+# Create uploads folder if it does not exist
+UPLOAD_DIR.mkdir(exist_ok=True)
 
 # Allow React frontend to communicate with FastAPI
 app.add_middleware(
